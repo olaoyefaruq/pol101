@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POL 101 – Introduction to Political Science Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:          #0f0e0d;
+    --cream:        #f5f0e8;
+    --amber:        #d4850a;
+    --amber-light:  #f0a830;
+    --rust:         #b84c20;
+    --sage:         #3d5a47;
+    --mist:         #e8e2d6;
+    --white:        #fdfaf4;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: ''; position: fixed;
+    top: -50%; right: -20%;
+    width: 70vw; height: 70vw; border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,133,10,0.08) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  body::after {
+    content: ''; position: fixed;
+    bottom: -30%; left: -15%;
+    width: 50vw; height: 50vw; border-radius: 50%;
+    background: radial-gradient(circle, rgba(61,90,71,0.07) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  .wrapper {
+    max-width: 820px; margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    position: relative; z-index: 1;
+  }
+
+  .site-header {
+    text-align: center; padding: 3rem 0 2rem;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 3rem;
+  }
+  .eyebrow {
+    font-size: .72rem; font-weight: 600;
+    letter-spacing: .25em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: .75rem;
+  }
+  .site-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 4.5rem);
+    font-weight: 900; line-height: 1;
+    letter-spacing: -.02em; color: var(--ink);
+  }
+  .site-title span { color: var(--amber); font-style: italic; }
+  .site-subtitle {
+    margin-top: 1rem; font-size: 1rem;
+    color: #5a5248; font-weight: 300; letter-spacing: .02em;
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadeIn .4s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .welcome-card {
+    background: var(--white);
+    border: 2px solid var(--ink); border-radius: 4px;
+    padding: 3rem; box-shadow: 8px 8px 0 var(--ink);
+    text-align: center;
+  }
+  .welcome-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; margin-bottom: 1rem;
+  }
+  .welcome-card p {
+    font-size: 1rem; line-height: 1.7;
+    color: #4a4540; max-width: 500px; margin: 0 auto 2rem;
+  }
+  .stats-row {
+    display: flex; justify-content: center;
+    gap: 2rem; margin: 2rem 0; flex-wrap: wrap;
+  }
+  .stat-box {
+    text-align: center; padding: 1rem 1.5rem;
+    border: 1.5px solid var(--mist); border-radius: 4px;
+    background: var(--cream); min-width: 100px;
+  }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900;
+    color: var(--amber); display: block;
+  }
+  .stat-label {
+    font-size: .75rem; text-transform: uppercase;
+    letter-spacing: .12em; color: #7a7268; font-weight: 600;
+  }
+
+  .cat-label {
+    font-size: .8rem; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: #5a5248; display: block; margin-bottom: .6rem;
+    text-align: left;
+  }
+  .category-grid {
+    display: flex; flex-wrap: wrap;
+    gap: .6rem; justify-content: flex-start;
+    margin-bottom: 1.2rem;
+  }
+  .cat-chip {
+    padding: .4rem 1rem;
+    border: 1.5px solid var(--ink); border-radius: 2px;
+    font-size: .8rem; font-weight: 500;
+    cursor: pointer; background: transparent;
+    transition: all .2s; letter-spacing: .04em;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .cat-chip:hover, .cat-chip.selected {
+    background: var(--ink); color: var(--cream);
+  }
+  .cat-actions {
+    display: flex; gap: .6rem; margin-bottom: .8rem; flex-wrap: wrap;
+    align-items: center;
+  }
+  .cat-count { font-size: .82rem; color: #7a7268; margin-left: .2rem; }
+
+  .divider {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 1.5rem 0; color: #c8c0b0;
+    font-size: .75rem; letter-spacing: .2em; text-transform: uppercase;
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--mist);
+  }
+
+  .settings-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.2rem; margin: 1.5rem 0; text-align: left;
+  }
+  @media (max-width: 540px) { .settings-grid { grid-template-columns: 1fr; } }
+
+  .setting-block label {
+    font-size: .8rem; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: #5a5248; display: block; margin-bottom: .5rem;
+  }
+  .setting-block select {
+    width: 100%; padding: .55rem 1rem;
+    border: 2px solid var(--ink); border-radius: 3px;
+    font-family: inherit; font-size: .9rem;
+    background: var(--cream); cursor: pointer;
+  }
+  .range-row { display: flex; align-items: center; gap: .8rem; }
+  .range-row input[type=range] {
+    flex: 1; padding: 0; accent-color: var(--amber);
+  }
+  .range-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 900;
+    color: var(--amber); min-width: 3.5rem; text-align: right;
+  }
+  .timer-toggle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .8rem 1rem; border: 2px solid var(--ink);
+    border-radius: 3px; background: var(--cream);
+    margin-top: .3rem; cursor: pointer;
+  }
+  .timer-toggle-row span { font-size: .9rem; font-weight: 500; }
+
+  .toggle-switch { position: relative; width: 44px; height: 24px; }
+  .toggle-switch input { opacity: 0; width: 0; height: 0; }
+  .toggle-slider {
+    position: absolute; inset: 0; background: var(--mist);
+    border-radius: 24px; border: 2px solid var(--ink);
+    transition: background .2s; cursor: pointer;
+  }
+  .toggle-slider::before {
+    content: ''; position: absolute;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--ink); top: 3px; left: 3px;
+    transition: transform .2s;
+  }
+  .toggle-switch input:checked + .toggle-slider { background: var(--amber); }
+  .toggle-switch input:checked + .toggle-slider::before { transform: translateX(20px); background: var(--white); }
+
+  .btn {
+    display: inline-block; padding: .9rem 2.5rem;
+    font-family: 'DM Sans', sans-serif; font-size: .9rem;
+    font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    cursor: pointer; border: 2px solid var(--ink);
+    border-radius: 3px; transition: all .18s ease;
+  }
+  .btn-primary {
+    background: var(--ink); color: var(--cream);
+    box-shadow: 4px 4px 0 var(--amber);
+  }
+  .btn-primary:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--amber); }
+  .btn-primary:disabled { opacity: .4; cursor: not-allowed; transform: none; pointer-events: none; }
+  .btn-secondary {
+    background: transparent; color: var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .btn-secondary:hover {
+    background: var(--ink); color: var(--cream);
+    transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--amber);
+  }
+  .btn-outline {
+    background: transparent; color: var(--sage);
+    border-color: var(--sage); box-shadow: 3px 3px 0 var(--sage);
+  }
+  .btn-outline:hover { background: var(--sage); color: var(--white); }
+
+  .quiz-topbar {
+    display: flex; justify-content: space-between;
+    align-items: center; margin-bottom: 1.5rem;
+    flex-wrap: wrap; gap: .8rem;
+  }
+  .progress-wrap { flex: 1; min-width: 200px; }
+  .progress-label {
+    font-size: .78rem; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: #7a7268; margin-bottom: .4rem;
+    display: flex; justify-content: space-between;
+  }
+  .progress-bar {
+    height: 6px; background: var(--mist);
+    border-radius: 3px; overflow: hidden;
+    border: 1px solid rgba(15,14,13,.1);
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--amber), var(--rust));
+    border-radius: 3px; transition: width .5s cubic-bezier(.4,0,.2,1);
+  }
+  .score-display {
+    background: var(--ink); color: var(--amber-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    padding: .5rem 1.2rem; border-radius: 3px; white-space: nowrap;
+  }
+
+  .countdown-wrap { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .countdown-ring { position: relative; width: 58px; height: 58px; }
+  .countdown-ring svg { transform: rotate(-90deg); width: 58px; height: 58px; }
+  .countdown-ring .ring-bg { fill: none; stroke: var(--mist); stroke-width: 4; }
+  .countdown-ring .ring-fill {
+    fill: none; stroke: var(--amber); stroke-width: 4;
+    stroke-linecap: round; stroke-dasharray: 160; stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1s linear, stroke .3s;
+  }
+  .countdown-ring .ring-fill.warning { stroke: var(--rust); }
+  .countdown-num {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 900; color: var(--ink);
+  }
+  .countdown-num.warning { color: var(--rust); animation: pulse .8s infinite; }
+  .elapsed-display {
+    font-size: .68rem; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase; color: #9a9288;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+
+  .category-badge {
+    font-size: .72rem; font-weight: 600;
+    letter-spacing: .18em; text-transform: uppercase;
+    color: var(--amber); background: rgba(212,133,10,.1);
+    padding: .3rem .8rem; border-radius: 2px;
+    border: 1px solid rgba(212,133,10,.3);
+    display: inline-block;
+  }
+
+  .question-card {
+    background: var(--white); border: 2px solid var(--ink);
+    border-radius: 4px; padding: 2.5rem;
+    box-shadow: 6px 6px 0 var(--ink); margin-bottom: 1.5rem;
+  }
+  .question-number {
+    font-size: .75rem; font-weight: 600;
+    letter-spacing: .2em; text-transform: uppercase;
+    color: #9a9288; margin-bottom: .8rem;
+  }
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+    font-weight: 700; line-height: 1.5; color: var(--ink);
+  }
+
+  .options-list {
+    list-style: none; display: flex; flex-direction: column; gap: .75rem;
+  }
+  .option-item {
+    display: flex; align-items: flex-start;
+    gap: 1rem; padding: 1rem 1.2rem;
+    border: 2px solid var(--mist); border-radius: 4px;
+    cursor: pointer; transition: all .18s ease;
+    background: var(--white); position: relative; overflow: hidden;
+  }
+  .option-item::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--ink); transform: scaleX(0);
+    transform-origin: left; transition: transform .2s ease; z-index: 0;
+  }
+  .option-item:hover:not(.disabled)::before { transform: scaleX(1); }
+  .option-item:hover:not(.disabled) { border-color: var(--ink); color: var(--cream); }
+  .option-item:hover:not(.disabled) .option-label,
+  .option-item:hover:not(.disabled) .option-text { color: var(--cream); }
+  .option-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 900; color: var(--amber);
+    min-width: 1.5rem; position: relative; z-index: 1; transition: color .18s;
+  }
+  .option-text {
+    font-size: .95rem; line-height: 1.5;
+    position: relative; z-index: 1; transition: color .18s;
+  }
+  .option-item.correct { border-color: var(--sage); background: rgba(61,90,71,.08); }
+  .option-item.correct::before { display: none; }
+  .option-item.correct .option-label { color: var(--sage); }
+  .option-item.wrong   { border-color: var(--rust); background: rgba(184,76,32,.08); }
+  .option-item.wrong::before { display: none; }
+  .option-item.wrong .option-label { color: var(--rust); }
+  .option-item.disabled { cursor: default; pointer-events: none; }
+
+  .feedback-box {
+    padding: 1rem 1.4rem; border-radius: 4px;
+    font-size: .92rem; line-height: 1.6;
+    margin-top: 1rem; border: 1.5px solid;
+    animation: slideDown .3s ease;
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .feedback-box.correct-fb { background: rgba(61,90,71,.08); border-color: var(--sage); color: var(--sage); }
+  .feedback-box.wrong-fb   { background: rgba(184,76,32,.08); border-color: var(--rust); color: var(--rust); }
+
+  .quiz-actions { display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem; }
+
+  .timeup-overlay {
+    position: fixed; inset: 0; background: rgba(15,14,13,.85);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 200; animation: fadeIn .3s ease;
+  }
+  .timeup-card {
+    background: var(--white); border: 2px solid var(--ink);
+    border-radius: 4px; padding: 3rem; text-align: center;
+    box-shadow: 8px 8px 0 var(--amber); max-width: 380px; width: 90%;
+  }
+  .timeup-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900; margin-bottom: .5rem; color: var(--rust);
+  }
+  .timeup-card p { color: #5a5248; margin-bottom: 1.5rem; }
+
+  .results-card {
+    background: var(--white); border: 2px solid var(--ink);
+    border-radius: 4px; padding: 3rem;
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  .results-header { text-align: center; margin-bottom: 2.5rem; }
+  .results-grade {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 15vw, 8rem);
+    font-weight: 900; line-height: 1; color: var(--amber);
+    text-shadow: 4px 4px 0 rgba(212,133,10,.2);
+  }
+  .results-percent {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-top: .5rem;
+  }
+  .results-message { font-size: 1rem; color: #5a5248; margin-top: .5rem; }
+  .results-stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr));
+    gap: 1rem; margin: 2rem 0;
+  }
+  .result-stat {
+    background: var(--white); border: 2px solid var(--ink);
+    border-radius: 4px; padding: 1.5rem;
+    text-align: center; box-shadow: 3px 3px 0 var(--ink);
+  }
+  .result-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 900; display: block;
+  }
+  .result-stat-num.green { color: var(--sage); }
+  .result-stat-num.red   { color: var(--rust); }
+  .result-stat-num.amber { color: var(--amber); }
+  .result-stat-label {
+    font-size: .75rem; text-transform: uppercase;
+    letter-spacing: .1em; color: #7a7268; font-weight: 600; margin-top: .3rem;
+  }
+  .results-actions {
+    display: flex; flex-wrap: wrap;
+    gap: 1rem; justify-content: center; margin-top: 2.5rem;
+  }
+
+  .review-section { margin-top: 2rem; }
+  .review-toggle {
+    display: flex; align-items: center; gap: .8rem;
+    cursor: pointer; padding: 1rem 1.5rem;
+    border: 2px solid var(--ink); border-radius: 4px;
+    background: var(--white); font-weight: 600;
+    font-size: .9rem; letter-spacing: .06em; text-transform: uppercase;
+    transition: all .18s; box-shadow: 4px 4px 0 var(--ink);
+    font-family: 'DM Sans', sans-serif; width: 100%;
+  }
+  .review-toggle:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
+  .review-list { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+  .review-item {
+    border: 1.5px solid var(--mist); border-radius: 4px;
+    padding: 1.2rem 1.4rem; background: var(--white);
+    border-left: 4px solid var(--mist);
+  }
+  .review-item.review-correct { border-left-color: var(--sage); }
+  .review-item.review-wrong   { border-left-color: var(--rust); }
+  .review-item.review-timeout { border-left-color: #9a9288; }
+  .review-q { font-weight: 600; font-size: .92rem; margin-bottom: .6rem; line-height: 1.5; }
+  .review-answer { font-size: .85rem; color: #5a5248; line-height: 1.6; }
+  .review-answer .correct-ans { color: var(--sage); font-weight: 600; }
+  .review-answer .wrong-ans   { color: var(--rust); }
+  .review-answer .timeout-ans { color: #9a9288; font-style: italic; }
+
+  .celebration {
+    position: fixed; top: 0; left: 0; right: 0;
+    pointer-events: none; z-index: 100;
+    overflow: hidden; height: 100vh;
+  }
+  .confetti-piece {
+    position: absolute; width: 8px; height: 8px;
+    top: -10px; animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall { to { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+
+  @media (max-width: 600px) {
+    .question-card { padding: 1.5rem; }
+    .welcome-card  { padding: 2rem 1.2rem; }
+    .stats-row     { gap: 1rem; }
+    .quiz-topbar   { flex-direction: column; align-items: flex-start; }
+    .results-card  { padding: 2rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="celebration" id="celebration"></div>
+
+<div class="timeup-overlay" id="timeup-overlay" style="display:none">
+  <div class="timeup-card">
+    <h2>⏰ Time's Up!</h2>
+    <p>Your time for this question has run out. Moving to the next one…</p>
+    <button class="btn btn-primary" onclick="forceNext()">Continue →</button>
+  </div>
+</div>
+
+<div class="wrapper">
+
+  <header class="site-header">
+    <div class="eyebrow">Academic Assessment Tool</div>
+    <h1 class="site-title">Political<span>Science</span></h1>
+    <p class="site-subtitle">POL 101 — Introduction to Political Science</p>
+    <p class="site-subtitle" style="margin-top:.3rem">A comprehensive quiz covering all 14 course topics</p>
+	<p class="" style="margin-top:.3rem">created by <i><b>off</b></i></p>
+  </header>
+  <!-- WELCOME SCREEN -->
+  <div class="screen active" id="screen-welcome">
+    <div class="welcome-card">
+      <h2>Ready to test your knowledge?</h2>
+      <p>This quiz covers all 14 topics in POL 101 — from the introduction to Political Science through to political belief and ideology. Select your topics and configure your session below.</p>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <span class="stat-number">200+</span>
+          <span class="stat-label">Questions</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">14</span>
+          <span class="stat-label">Topics</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">4</span>
+          <span class="stat-label">Choices</span>
+        </div>
+      </div>
+
+      <div style="text-align:left;margin-bottom:1rem;">
+        <span class="cat-label">Select Topics</span>
+        <div class="cat-actions">
+          <button class="btn btn-secondary" style="padding:.45rem 1rem;font-size:.78rem;" onclick="selectAll()">Select All</button>
+          <button class="btn btn-secondary" style="padding:.45rem 1rem;font-size:.78rem;" onclick="selectNone()">Clear All</button>
+          <span class="cat-count" id="sel-count">0 topics selected</span>
+        </div>
+        <div class="category-grid" id="category-grid"></div>
+      </div>
+
+      <div class="divider">configure session</div>
+
+      <div class="settings-grid">
+        <div class="setting-block">
+          <label>Questions per session</label>
+          <select id="q-count">
+            <option value="10">10 Questions</option>
+            <option value="20" selected>20 Questions</option>
+            <option value="40">40 Questions</option>
+            <option value="all">All Questions</option>
+          </select>
+        </div>
+
+        <div class="setting-block">
+          <label>Time per question</label>
+          <div class="range-row">
+            <input type="range" id="timer-range" min="10" max="120" step="5" value="30" oninput="updateTimerLabel(this.value)">
+            <span class="range-val" id="timer-label">30s</span>
+          </div>
+        </div>
+
+        <div class="setting-block" style="grid-column:span 2">
+          <label>Countdown timer</label>
+          <label class="timer-toggle-row" for="timer-toggle">
+            <span>⏱ Enable per-question countdown</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="timer-toggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </label>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="start-btn" onclick="startQuiz()" disabled>Begin Quiz →</button>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="screen" id="screen-quiz">
+    <div class="quiz-topbar">
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Progress</span>
+          <span id="q-counter">1 / 20</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="countdown-wrap" id="countdown-wrap">
+        <div class="countdown-ring">
+          <svg viewBox="0 0 58 58">
+            <circle class="ring-bg" cx="29" cy="29" r="25.5"/>
+            <circle class="ring-fill" id="ring-fill" cx="29" cy="29" r="25.5"/>
+          </svg>
+          <div class="countdown-num" id="countdown-num">30</div>
+        </div>
+        <div class="elapsed-display" id="elapsed-display">00:00</div>
+      </div>
+
+      <div id="elapsed-only" style="display:none;">
+        <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;padding:.5rem 1rem;border:2px solid var(--ink);border-radius:3px;background:var(--cream);" id="elapsed-only-text">⏱ 00:00</div>
+      </div>
+
+      <div class="score-display" id="live-score">Score: 0</div>
+    </div>
+
+    <div id="category-badge-wrap" style="margin-bottom:1rem;"></div>
+
+    <div class="question-card">
+      <div class="question-number" id="q-number-label">Question 1</div>
+      <div class="question-text" id="question-text">Loading…</div>
+    </div>
+
+    <ul class="options-list" id="options-list"></ul>
+    <div id="feedback-area"></div>
+
+    <div class="quiz-actions">
+      <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" style="display:none">Next Question →</button>
+    </div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div class="screen" id="screen-results">
+    <div class="results-card">
+      <div class="results-header">
+        <div class="results-grade" id="results-grade">A</div>
+        <div class="results-percent" id="results-percent">80% — 16 out of 20</div>
+        <div class="results-message" id="results-message"></div>
+      </div>
+
+      <div class="results-stats">
+        <div class="result-stat">
+          <span class="result-stat-num green" id="res-correct">0</span>
+          <div class="result-stat-label">Correct</div>
+        </div>
+        <div class="result-stat">
+          <span class="result-stat-num red" id="res-wrong">0</span>
+          <div class="result-stat-label">Wrong</div>
+        </div>
+        <div class="result-stat">
+          <span class="result-stat-num red" id="res-timeout">0</span>
+          <div class="result-stat-label">Timed Out</div>
+        </div>
+        <div class="result-stat">
+          <span class="result-stat-num amber" id="res-total">0</span>
+          <div class="result-stat-label">Total</div>
+        </div>
+        <div class="result-stat">
+          <span class="result-stat-num amber" id="res-time">0:00</span>
+          <div class="result-stat-label">Time Taken</div>
+        </div>
+      </div>
+
+      <div class="review-section">
+        <button class="review-toggle" onclick="toggleReview(this)">📋 View Answer Review</button>
+        <div class="review-list" id="review-list" style="display:none"></div>
+      </div>
+
+      <div class="results-actions">
+        <button class="btn btn-outline" onclick="showWelcome()">← Back to Home</button>
+        <button class="btn btn-primary" onclick="restartQuiz()">Try Again →</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /wrapper -->
+
+<script>
+// ─────────────────────────────────────────────────────────────
+//  QUESTION BANK — Organised by the 14-topic POL 101 Course Outline
+// ─────────────────────────────────────────────────────────────
+const BANK = [
+
+  // ══ TOPIC 1: INTRODUCTION TO POLITICAL SCIENCE (POL 101) ═════
+  { cat:"1. Introduction to Political Science", q:"According to Aristotle, man is by nature a:", opts:["Social animal","Political animal","Rational animal","Cultural animal"], ans:1, exp:"Aristotle famously declared 'Man by nature is a political animal,' meaning political life is natural to human beings." },
+  { cat:"1. Introduction to Political Science", q:"The word 'politics' is derived from the Greek word:", opts:["Polus","Polis","Politeia","Politikos"], ans:1, exp:"The word 'politics' derives from the Greek word 'POLIS' which means City-State." },
+  { cat:"1. Introduction to Political Science", q:"Harold Lasswell (1930) defined politics as:", opts:["The art of governance","Who gets what, when and how","Authoritative allocation of values","Resolution of conflict"], ans:1, exp:"Harold Lasswell defined politics as 'who gets what, when and how' and further as the shaping and sharing of power." },
+  { cat:"1. Introduction to Political Science", q:"David Easton (1957) defined politics as:", opts:["Competition for power","Who gets what, when and how","The authoritative allocation of values","A process of conflict resolution"], ans:2, exp:"David Easton defined politics as 'the authoritative allocation of values.'" },
+  { cat:"1. Introduction to Political Science", q:"Which scholar described politics as 'a process of resolution of conflict in society'?", opts:["Harold Lasswell","David Easton","Austin Ranny","Aristotle"], ans:2, exp:"Austin Ranny perceived politics as a process of resolution of conflict in the society." },
+  { cat:"1. Introduction to Political Science", q:"The approach to political science that emerged AFTER World War II is called:", opts:["Traditional approach","Institutional approach","Behavioural approach","Historical approach"], ans:2, exp:"The Behavioural Approach emerged after World War II. Behaviouralists argued that human behaviour can be subjected to rigorous scientific inquiry." },
+  { cat:"1. Introduction to Political Science", q:"Scholars who believe political science cannot be studied scientifically belong to:", opts:["Behavioural Approach","Traditional Approach","Structural-Functional Approach","Systems Approach"], ans:1, exp:"The Traditional Approach holds that politics should not be studied scientifically." },
+  { cat:"1. Introduction to Political Science", q:"Empiricism in scientific investigation relies on:", opts:["Prediction and theorising only","Observation and experimentation","Legal norms and institutions","Historical analysis"], ans:1, exp:"Empiricism relies on observation and experimentation of any object of study without influencing its outcome." },
+  { cat:"1. Introduction to Political Science", q:"Political Science is called the 'father of social sciences' because:", opts:["It was founded by Aristotle","Many other disciplines are corollaries of it or derive their bearings from it","It studies human behaviour","It is the oldest academic discipline"], ans:1, exp:"Of all disciplines in humanities and social sciences, Political Science lays claim to be the Father of them, as many other disciplines are corollaries of or derive from it." },
+  { cat:"1. Introduction to Political Science", q:"Which of the following is a sub-field of Political Science?", opts:["Biochemistry","Comparative Politics","Astrology","Geology"], ans:1, exp:"Comparative Politics is a recognised sub-field of Political Science. Others include International Relations, Political Theory, Public Administration, Peace and Conflict Studies." },
+  { cat:"1. Introduction to Political Science", q:"At what two major levels does man engage in political activities, according to Aristotle?", opts:["National and International","Macro and Micro","Personal and Public","State and Local"], ans:1, exp:"According to Aristotle, human beings engage in political activities at MICRO and MACRO levels of politics." },
+  { cat:"1. Introduction to Political Science", q:"A person who claims to be completely apolitical is, according to Aristotle:", opts:["Wise and enlightened","A true philosopher","Either mischievous with the truth or has become a beast","A model citizen"], ans:2, exp:"Aristotle stated that whoever claims to be apolitical is either being mischievous with the truth or has become a beast, as only beasts or spirit beings can be truly apolitical." },
+  { cat:"1. Introduction to Political Science", q:"Which of the following best distinguishes Political Science from other social sciences?", opts:["It studies only government institutions","It focuses on the use of power, authority, and governance of political communities","It deals exclusively with international affairs","It only studies democratic systems"], ans:1, exp:"Political Science focuses on the use of power, influence, and authority to administer politically organised human society — distinguishing it from other social sciences." },
+  { cat:"1. Introduction to Political Science", q:"The systems approach to political science was popularised by:", opts:["Aristotle","David Easton","Harold Lasswell","Austin Ranny"], ans:1, exp:"David Easton is closely associated with the Systems Approach to political science, viewing the political system as receiving inputs and producing outputs." },
+  { cat:"1. Introduction to Political Science", q:"The structural-functional approach in political science examines:", opts:["The historical evolution of political systems","The roles (functions) performed by political structures in a system","The legal basis of government","Individual psychological motivations in politics"], ans:1, exp:"The structural-functional approach analyses the functions performed by political structures (like legislatures, parties, etc.) within a political system." },
+  { cat:"1. Introduction to Political Science", q:"The study of politics as an academic discipline dates back to the philosophy of:", opts:["Socrates, Plato, and Aristotle","Karl Marx and Engels","John Locke and Rousseau","Thomas Hobbes and Machiavelli"], ans:0, exp:"The study of politics dates back to the ancient period of Socrates, Plato, Aristotle and other Greek philosophers, when politics was studied as part of philosophy." },
+
+  // ══ TOPIC 2: CONCEPT OF POLITICS, STATE, NATION AND GOVERNMENT ═
+  { cat:"2. Politics, State, Nation & Government", q:"Which scholar defined the state as 'a people occupying a definite territory under an independent government'?", opts:["Woodrow Wilson","J.W. Garner","Aristotle","Max Weber"], ans:1, exp:"J.W. Garner defined the state as 'a community of persons more or less numerous, permanently occupying a definite portion of territory, independent of external control, and possessing an organised government.'" },
+  { cat:"2. Politics, State, Nation & Government", q:"The four essential elements of a state are:", opts:["President, Legislature, Judiciary, Military","Population, Territory, Government, Sovereignty","Citizens, Laws, Police, Courts","Capital city, Currency, Army, Flag"], ans:1, exp:"The four essential elements of a state are Population, Territory, Government, and Sovereignty." },
+  { cat:"2. Politics, State, Nation & Government", q:"Sovereignty as an element of the state means:", opts:["The country is large","The state has supreme and unchallengeable authority within its territory","The government has military power","The country has a large population"], ans:1, exp:"Sovereignty means the state possesses supreme, absolute, and unchallengeable authority within its territorial boundaries. It is both internal (over citizens) and external (recognition by other states)." },
+  { cat:"2. Politics, State, Nation & Government", q:"A legitimate government is one that:", opts:["Rules by force","Enjoys the consent and acceptance of the governed as having the right to rule","Has the largest military","Controls the most resources"], ans:1, exp:"Legitimacy in political science refers to the rightful claim to authority — a government is legitimate when the population accepts it as having the proper authority to govern, usually based on democratic mandate, tradition, or law." },
+  { cat:"2. Politics, State, Nation & Government", q:"Good governance is characterised by all of the following EXCEPT:", opts:["Accountability","Participation","Military control","Service Delivery"], ans:2, exp:"Good governance characteristics include Accountability, Participation, Service Delivery, Constructive Criticism, Goodwill, and Safe security. Military control is NOT a characteristic." },
+  { cat:"2. Politics, State, Nation & Government", q:"A nation is best described as:", opts:["Any large territory with borders","A group of people sharing common history, culture, language, or identity","Any country with a government","A region under military control"], ans:1, exp:"A nation refers to a group of people with a shared identity — history, culture, ethnicity, or language — and a sense of belonging together, which may or may not correspond to a state." },
+  { cat:"2. Politics, State, Nation & Government", q:"The concept of a 'nation-state' means:", opts:["A state with a powerful military","A political unit where state boundaries coincide with national identity","A state with only one ethnic group","A state that colonised others"], ans:1, exp:"A nation-state is an ideal political unit in which the geographic and political boundaries of a state coincide with a national group's desire for self-determination." },
+  { cat:"2. Politics, State, Nation & Government", q:"Government is best defined as:", opts:["The army of the state","The institutions and processes through which binding decisions are made for a society","The largest political party","The president and ministers only"], ans:1, exp:"Government refers to the institutions and processes through which the state exercises its authority and makes collectively binding decisions for society." },
+  { cat:"2. Politics, State, Nation & Government", q:"Which of the following best distinguishes a state from a nation?", opts:["A state has more people than a nation","A state is a legal/political entity; a nation is a cultural/social community","A nation has more territory than a state","There is no distinction between them"], ans:1, exp:"A state is defined in legal and political terms (territory, government, sovereignty), while a nation is defined in cultural and social terms (shared identity, history, language)." },
+  { cat:"2. Politics, State, Nation & Government", q:"Which philosopher associated the concept of natural rights with 'life, liberty, and property'?", opts:["Karl Marx","John Locke","Aristotle","Thomas Hobbes"], ans:1, exp:"John Locke, the 17th-century philosopher, is strongly associated with natural rights — life, liberty, and property — which informed modern democratic government theory." },
+
+  // ══ TOPIC 3: POWER, INFLUENCE, SOVEREIGNTY, AUTHORITY, LEGITIMACY
+  { cat:"3. Power, Sovereignty, Authority & Legitimacy", q:"The two major types of sovereignty are:", opts:["Social and Economic sovereignty","Legal and Political Sovereignty","Legal and extra-legal sovereignty","Political and extra-political sovereignty"], ans:1, exp:"The two major types of sovereignty are Legal Sovereignty and Political Sovereignty." },
+  { cat:"3. Power, Sovereignty, Authority & Legitimacy", q:"What feature distinguishes a state from other associations?", opts:["Leadership","Structure","Sovereignty","Organization"], ans:2, exp:"A state possesses Sovereignty while other associations lack sovereignty. This is the key distinguishing feature." },
+  { cat:"3. Power, Sovereignty, Authority & Legitimacy", q:"The first major proponent of the concept of sovereignty is:", opts:["Jean J. Rousseau","Hans Morgenthau","John Locke","Jean Bodin"], ans:3, exp:"Jean Bodin was the first major proponent of the concept of sovereignty." },
+  { cat:"3. Power, Sovereignty, Authority & Legitimacy", q:"Political Sovereignty resides with the:", opts:["Parliament","People","Electoral Commission","President"], ans:1, exp:"Political sovereignty can reside in any of the following: people, electorate, masses, and community. The electorate has the sovereign power to vote in leaders." },
+  { cat:"3. Power, Sovereignty, Authority & Legitimacy", q:"The legal right of the state to compel obedience is:", opts:["Authority","The Police","The judiciary","State right"], ans:0, exp:"Authority is the legal right of the state to compel obedience — it is a form of legitimate power." },
+  { cat:"3. Power, Sovereignty, Authority & Legitimacy", q:"The general acceptance of government by the citizens is:", opts:["Popularity","Authority","Legitimacy","General Intensity"], ans:2, exp:"Legitimacy is the general acceptance of government by the citizens. It is the recognition and approval of the rule of the government by the people." },
+  { cat:"3. Power, Sovereignty, Authority & Legitimacy", q:"Authority that derives from assumed exceptional and unique qualities of a person is called:", opts:["Charismatic","Legal rational","Traditional","Monarchical"], ans:0, exp:"Charismatic authority is derived from assumed exceptional and unique qualities of a person — it is authority based on personal magnetism or divine calling." },
+  { cat:"3. Power, Sovereignty, Authority & Legitimacy", q:"Which of the following types of authority rests exclusively on historical beliefs and practices?", opts:["Rational-legal","Charismatic","Constitutional","Traditional"], ans:3, exp:"Traditional authority is a type of authority that is based on historical customs and tradition." },
+  { cat:"3. Power, Sovereignty, Authority & Legitimacy", q:"Which of the following is NOT a characteristic of sovereignty?", opts:["Absoluteness","Permanence","Exclusiveness","Sanction"], ans:3, exp:"Sanction is not a characteristic of sovereignty. The key characteristics include absoluteness, permanence, exclusiveness, comprehensiveness, inalienability, and indivisibility." },
+  { cat:"3. Power, Sovereignty, Authority & Legitimacy", q:"In a democracy, sovereignty lies with the:", opts:["Monarch","The leader","Electorate","Queen"], ans:2, exp:"Politically, the sovereignty of the state ultimately resides in the Electorate in a democratic government." },
+  { cat:"3. Power, Sovereignty, Authority & Legitimacy", q:"Influence in politics differs from power in that:", opts:["Influence always involves force","Influence involves persuasion without the direct use of coercion","Influence is always illegal","Influence only comes from wealth"], ans:1, exp:"Influence is the capacity to affect the behaviour of others through persuasion, information, or soft power — without direct coercion, which is more characteristic of power." },
+  { cat:"3. Power, Sovereignty, Authority & Legitimacy", q:"The act of trying to manipulate the opinion of others through mass media is called:", opts:["Influence","Power","Propaganda","Diplomacy"], ans:2, exp:"Propaganda refers to the manipulation of facts or the presentation of one-sided information through mass media to shape public opinion." },
+  { cat:"3. Power, Sovereignty, Authority & Legitimacy", q:"Legal-rational authority, as described by Max Weber, is based on:", opts:["Personal charisma","Custom and tradition","Established rules and laws","Inheritance"], ans:2, exp:"Max Weber's legal-rational authority is grounded in formally enacted rules, laws, and procedures — it is authority exercised by officials whose power derives from their office, not their person." },
+
+  // ══ TOPIC 4: ORGANS OF GOVERNMENT ════════════════════════════
+  { cat:"4. Organs of Government", q:"The three main branches of government are:", opts:["President, Senate, Courts","Legislative, Executive, Judiciary","Federal, State, Local","Parliament, Cabinet, Army"], ans:1, exp:"The three main branches of government are the legislative (makes laws), executive (enforces laws), and judiciary (interprets laws)." },
+  { cat:"4. Organs of Government", q:"In Nigeria's Senate, how many senators represent each state?", opts:["One","Two","Three","Four"], ans:2, exp:"Nigeria's Senate consists of 107 senators — three senators for each of the 36 states and one for Abuja (FCT)." },
+  { cat:"4. Organs of Government", q:"How many members are in Nigeria's House of Representatives?", opts:["109","240","360","469"], ans:2, exp:"There are 360 members in Nigeria's House of Representatives, elected based on population." },
+  { cat:"4. Organs of Government", q:"A unicameral legislature refers to a legislature with:", opts:["Two chambers","One chamber","Three chambers","Five chambers"], ans:1, exp:"A unicameral legislature refers to a government with ONE legislative chamber or house." },
+  { cat:"4. Organs of Government", q:"Which of the following is a MERIT of a bicameral legislature?", opts:["It is cheaper to operate","It prevents hasty legislation through a second chamber","It avoids conflict between chambers","It is suitable for homogeneous societies only"], ans:1, exp:"One merit of bicameral legislature is that the second chamber can check hasty legislation since bills from the first chamber go to the second for fresh consideration." },
+  { cat:"4. Organs of Government", q:"The law-making process in a parliament begins with:", opts:["Second Reading","Committee Stage","First Reading","Presidential Assent"], ans:2, exp:"A bill passes through First Reading, Second Reading, Committee Stage, Report Stage, Third Reading, Joint Session, and Presidential Assent." },
+  { cat:"4. Organs of Government", q:"Delegated legislation refers to laws made by:", opts:["The president alone","Bodies other than the legislature","The Supreme Court","International organisations"], ans:1, exp:"Delegated legislation are laws made by bodies other than the legislature — such as bye-laws and regulations made by ministers, commissioners, etc." },
+  { cat:"4. Organs of Government", q:"The executive is described as the most powerful organ because:", opts:["It interprets the constitution","It makes all the laws","It controls and deploys state funds and coercive forces","It appoints all judges"], ans:2, exp:"The executive is often described as the most powerful organ because those who occupy executive positions control and deploy state funds and coercive forces." },
+  { cat:"4. Organs of Government", q:"The concept of 'stare decisis' is associated with which organ of government?", opts:["The Legislature","The Executive","The Judiciary","The Military"], ans:2, exp:"Stare decisis (precedent) is a principle of the judiciary — the lawmaking power of the judiciary through interpretation of law." },
+  { cat:"4. Organs of Government", q:"Judicial independence is best achieved when:", opts:["Judges are elected by the people","The judiciary is free from executive and legislative pressure","Judges serve short terms","The president appoints judges without ratification"], ans:1, exp:"Judicial independence means courts and judges must be free from the influence of both government and individuals. It requires security of job, good remuneration, and proper mode of appointment." },
+  { cat:"4. Organs of Government", q:"The principle of parliamentary supremacy originated from which country?", opts:["United States","France","Britain","Nigeria"], ans:2, exp:"Parliamentary supremacy originated in Britain, arising from the struggle between parliament and the monarchy, popularly known as the Puritan Revolt." },
+  { cat:"4. Organs of Government", q:"Which of the following is a DEMERIT of a unicameral legislature?", opts:["It is expensive","It prevents hasty legislation","There is no second chamber to revise hasty legislation","It delays lawmaking"], ans:2, exp:"A major demerit of unicameral legislature is that there is no second chamber to revise or check hasty or poorly considered legislation." },
+  { cat:"4. Organs of Government", q:"Judicial review refers to the power of courts to:", opts:["Make new laws","Examine and invalidate laws that conflict with the constitution","Enforce executive orders","Appoint ministers"], ans:1, exp:"Judicial review is the power of the judiciary to examine legislation and executive actions and declare them unconstitutional if they conflict with the constitution." },
+  { cat:"4. Organs of Government", q:"In which type of government does the legislature have the power to remove the executive through a vote of no confidence?", opts:["Presidential","Federal","Parliamentary","Confederate"], ans:2, exp:"In a parliamentary system, the legislature can remove the prime minister and cabinet through a vote of no confidence — a key distinction from the presidential system." },
+  { cat:"4. Organs of Government", q:"The power of the legislature to approve the national budget is an example of:", opts:["Judicial oversight","Legislative oversight of the executive","Executive control of legislation","Delegated legislation"], ans:1, exp:"The legislature's power to scrutinise, amend, and approve the budget submitted by the executive is a classic function of legislative oversight." },
+  { cat:"4. Organs of Government", q:"Under military rule in Nigeria, laws made at federal level were called:", opts:["Acts","Bye-laws","Decrees","Edicts"], ans:2, exp:"Under military rule, laws at the federal level were called decrees, while at the state level they were called edicts." },
+
+  // ══ TOPIC 5: CONSTITUTION AND CONSTITUTIONALISM ═══════════════
+  { cat:"5. Constitution & Constitutionalism", q:"A constitution is said to be unwritten when it is:", opts:["Not written down","Based only on conventions","Not contained in any single book","Not approved"], ans:2, exp:"An unwritten constitution is found in more than one document — it is not contained in any single book. Britain's constitution is an example." },
+  { cat:"5. Constitution & Constitutionalism", q:"Which country has an unwritten constitution?", opts:["Great Britain","France","United States","Germany"], ans:0, exp:"Britain and New Zealand are good examples of countries with unwritten constitutions. Britain's includes the Magna Carta (1215), the Bill of Rights (1688), and Act of Settlement (1701)." },
+  { cat:"5. Constitution & Constitutionalism", q:"A constitution is rigid when:", opts:["It is in a written form","It is difficult to operate","No copy is made","The process of amendment is cumbersome"], ans:3, exp:"A rigid constitution is one that is difficult to amend — its process of amendment is cumbersome, unlike a flexible constitution which is easy to amend." },
+  { cat:"5. Constitution & Constitutionalism", q:"Constitutionalism means:", opts:["Writing a constitution","Strict adherence to the provisions of the constitution","Criticising the constitution","Suspending the constitution"], ans:1, exp:"Constitutionalism simply means strict adherence to the provision of the constitution by the government and the governed. It propels good governance." },
+  { cat:"5. Constitution & Constitutionalism", q:"Which of Nigeria's constitutions introduced regionalism?", opts:["Clifford","Richard","Macpherson","Lyttleton"], ans:1, exp:"The Richard constitution introduced regionalism in Nigeria by dividing Nigeria into three regions of north, west and east." },
+  { cat:"5. Constitution & Constitutionalism", q:"The Lyttleton constitution of Nigeria was made in:", opts:["1922","1946","1957","1954"], ans:3, exp:"The Lyttleton constitution was promulgated in 1954. It introduced true federalism in Nigeria." },
+  { cat:"5. Constitution & Constitutionalism", q:"Which constitution introduced federalism in Nigeria?", opts:["Lyttleton","Macpherson","Richard","Independence constitution"], ans:0, exp:"The Lyttleton constitution of 1954 introduced federalism in Nigeria by giving autonomous power to the three regions of east, west, and north." },
+  { cat:"5. Constitution & Constitutionalism", q:"Nigeria obtained independence in:", opts:["1959","1960","1961","1962"], ans:1, exp:"Nigeria became independent on October 1st 1960 from Britain. Nigeria also became a republic on October 1st 1963." },
+  { cat:"5. Constitution & Constitutionalism", q:"The 1999 constitution of Nigeria is:", opts:["Written","Rigid","Requires a special procedure for its amendment","All of the above"], ans:3, exp:"The 1999 constitution of Nigeria is written (in a single document), rigid (cumbersome to amend), and contains a preamble — all of the above apply." },
+  { cat:"5. Constitution & Constitutionalism", q:"The power of the president to refuse assent to a bill is called:", opts:["Refusal","Vetting","Veto","Presidential supremacy"], ans:2, exp:"The power to veto a bill means the president can refuse assent to a bill passed by the legislature. The bill can only become law if two-thirds of the members support it." },
+  { cat:"5. Constitution & Constitutionalism", q:"Which constitution introduced the elective principle in Nigeria?", opts:["Clifford","Macpherson","Lyttleton","Richards"], ans:0, exp:"The Clifford constitution introduced the elective principle for the first time. In Lagos we have 3 elective posts while in Calabar we have 1 elective post." },
+  { cat:"5. Constitution & Constitutionalism", q:"A flexible constitution is one that:", opts:["Can never be amended","Is based on conventions and traditions","Is easy to amend, requiring only simple majority","Can only be amended by a referendum"], ans:2, exp:"A flexible constitution is easy to amend — it only requires a simple majority for its amendment, unlike a rigid constitution which requires a special supermajority." },
+  { cat:"5. Constitution & Constitutionalism", q:"Rule of law has how many key principles?", opts:["Two","Three","Four","Five"], ans:1, exp:"The rule of law has THREE principles: (1) Supremacy of the law, (2) Equality before the law, and (3) Fundamental Human Rights." },
+  { cat:"5. Constitution & Constitutionalism", q:"Which of the following is NOT a component of the Rule of Law?", opts:["Fundamental human rights","Supremacy of the constitution","Exercise of arbitrary powers","Equality before the law"], ans:2, exp:"Rule of Law is against the arbitrary or tyrannical use of power. Exercise of arbitrary powers contradicts the Rule of Law." },
+  { cat:"5. Constitution & Constitutionalism", q:"Which of these countries practises a written constitution?", opts:["Britain","New Zealand","Nigeria","Israel"], ans:2, exp:"Examples of countries with written constitutions include Nigeria, USA, Germany, South Africa, Switzerland, and Australia." },
+
+  // ══ TOPIC 6: HUMAN RIGHTS, DUTIES AND OBLIGATIONS ════════════
+  { cat:"6. Human Rights, Duties & Obligations", q:"The Universal Declaration of Human Rights was adopted in:", opts:["1945","1948","1966","1976"], ans:1, exp:"The UDHR was adopted by the UN General Assembly on 10 December 1948." },
+  { cat:"6. Human Rights, Duties & Obligations", q:"How many articles does the UDHR contain?", opts:["20","25","30","45"], ans:2, exp:"The UDHR contains 30 articles covering a wide range of civil, political, economic, social and cultural rights." },
+  { cat:"6. Human Rights, Duties & Obligations", q:"How many member states voted in favour of the UDHR?", opts:["36","48","58","68"], ans:1, exp:"48 states voted in favour of the UDHR, none voted against, and 8 abstained." },
+  { cat:"6. Human Rights, Duties & Obligations", q:"Chapter IV of the 1999 Nigerian Constitution covers:", opts:["Federalism","Fundamental Human Rights","The Electoral System","The Judiciary"], ans:1, exp:"Chapter IV of the 1999 Nigerian Constitution (as amended) covers Fundamental Human Rights, from Section 33 to 46." },
+  { cat:"6. Human Rights, Duties & Obligations", q:"The right to life in the 1999 Nigerian Constitution is covered under:", opts:["Section 30","Section 33","Section 36","Section 40"], ans:1, exp:"Section 33 of the 1999 Nigerian Constitution guarantees the right to life." },
+  { cat:"6. Human Rights, Duties & Obligations", q:"Which category of human rights includes the right to vote and be voted for?", opts:["Natural rights","Civil rights","Political rights","Development/ECOSOC rights"], ans:2, exp:"Political rights include the right to vote, to stand for election, and to participate in the governance of one's country." },
+  { cat:"6. Human Rights, Duties & Obligations", q:"ECOSOC rights are primarily rights to:", opts:["Political participation","Life and personal liberty","Economic and social development","Fair trial"], ans:2, exp:"ECOSOC (Economic, Social and Cultural) rights are development rights — the right to food, shelter, education, health, and economic development." },
+  { cat:"6. Human Rights, Duties & Obligations", q:"Natural rights are described as rights that:", opts:["Are granted by the government","Are inherent, inalienable, and not dependent on any government","Only apply in democratic states","Are created by the constitution"], ans:1, exp:"Natural rights are inherent and inalienable — they are not granted by government but belong to every human being by virtue of their humanity." },
+  { cat:"6. Human Rights, Duties & Obligations", q:"Which of the following is a limitation on human rights even in democratic states?", opts:["Rule of law","Public order, national security, and morality","Judicial independence","Constitutional supremacy"], ans:1, exp:"Even in democratic constitutions, human rights may be limited in the interest of public order, national security, public health, or public morality." },
+  { cat:"6. Human Rights, Duties & Obligations", q:"'Derogable rights' are rights that:", opts:["Can never be limited under any circumstances","May be suspended during a state of emergency","Are only available to citizens","Only apply in peacetime"], ans:1, exp:"Derogable rights are those that states can suspend during a genuine public emergency threatening the life of the nation, unlike non-derogable rights (e.g., right to life) which cannot be suspended." },
+  { cat:"6. Human Rights, Duties & Obligations", q:"The right to freedom of religion is protected in the 1999 Nigerian Constitution under:", opts:["Section 33","Section 38","Section 41","Section 43"], ans:1, exp:"Section 38 of the 1999 Nigerian Constitution guarantees freedom of thought, conscience, and religion." },
+  { cat:"6. Human Rights, Duties & Obligations", q:"Amnesty International is primarily concerned with:", opts:["Economic development","Protection and promotion of human rights globally","Military affairs","Environmental conservation"], ans:1, exp:"Amnesty International is a global NGO focused on researching, campaigning for, and protecting human rights around the world." },
+  { cat:"6. Human Rights, Duties & Obligations", q:"Which of the following is a civil right?", opts:["Right to vote","Right to fair trial and due process","Right to food","Right to self-determination"], ans:1, exp:"Civil rights include rights related to the individual's relationship with the state and the justice system — such as the right to a fair trial, freedom from arbitrary arrest, etc." },
+  { cat:"6. Human Rights, Duties & Obligations", q:"The right to own property in the 1999 Nigerian Constitution is contained in:", opts:["Section 33","Section 40","Section 43","Section 46"], ans:2, exp:"Section 43 of the 1999 Nigerian Constitution guarantees every citizen the right to acquire and own immovable property anywhere in Nigeria." },
+  { cat:"6. Human Rights, Duties & Obligations", q:"The United Nations was established in:", opts:["1939","1945","1948","1951"], ans:1, exp:"The United Nations was established on 24 October 1945, after World War II, primarily to maintain international peace and security." },
+
+  // ══ TOPIC 7: INTERNATIONAL RELATIONS, POLITICS & ORGANIZATIONS ═
+  { cat:"7. International Relations & Organizations", q:"What distinguishes International Relations as a discipline from Foreign Policy?", opts:["States undertake international relations while non-state actors undertake foreign policy","International Relations encompasses the totality of transactional engagement in the global system while foreign policy is merely an affair of sovereign states","International Relations relates more profoundly than foreign policy","International Relations focuses strictly on trade relations whereas foreign policy focuses on military relations only"], ans:1, exp:"International Relations encompasses the totality of transactional engagement in the global system while foreign policy is merely an affair of sovereign states alone." },
+  { cat:"7. International Relations & Organizations", q:"Power in International Relations is calculated on the basis of all but one of the following:", opts:["Military capability","Population","Economic capability","The strength of the Naira"], ans:3, exp:"The strength of the Naira is not a basis for calculating power in International Relations. Naira is only spent in Nigeria, so it does not determine the power of a state." },
+  { cat:"7. International Relations & Organizations", q:"National Interest in International Relations equates to:", opts:["The interest payable on what a nation borrows from the IMF","The quantum of interest charged on a bank facility in the international system","Values and ideas that a nation seeks to advance or protect in the international system","Conviction on the part of members of the United Nations"], ans:2, exp:"National interest refers to the totality or aggregate interest of individuals and groups within a given nation. In the international system there is no permanent friendship but permanent interest." },
+  { cat:"7. International Relations & Organizations", q:"Which of the following is an international financial institution?", opts:["UNESCO","African Union","IMF","Amnesty International"], ans:2, exp:"IMF (International Monetary Fund) was formed in 1944 after the Bretton Wood conference. It helps to finance those that have balance of payment deficit." },
+  { cat:"7. International Relations & Organizations", q:"Which of the following refers to a set of objectives that guide the behaviour of government in relation to the external environment?", opts:["National interest","Foreign policy","International law","Constitution"], ans:1, exp:"Foreign policy comprises the totality of a country's perceptions, attitudes and behaviour on issues and towards other States in the international system at any given time." },
+  { cat:"7. International Relations & Organizations", q:"The four approaches to the study of International Relations do NOT include:", opts:["The post-behaviouralist school","The Realist school","The Globalization School","The Utopian school"], ans:3, exp:"The Utopian school is not listed among the four approaches to the study of International Relations. The four include post-behaviouralist, Realist, Globalization and behaviouralist schools." },
+  { cat:"7. International Relations & Organizations", q:"Which of these countries does NOT currently hold the veto vote in the UN Security Council?", opts:["East Germany","Germany","China","USA"], ans:0, exp:"The Security Council consists of 5 permanent members: United Kingdom, USA, France, China, and Russia. These five permanent members possess the veto power. East Germany does not exist." },
+  { cat:"7. International Relations & Organizations", q:"Which of these is NOT a strategy of peace commonly employed in the international system?", opts:["Arms Control","Economic Sanctions","Armed Intervention","Personal Diplomacy"], ans:2, exp:"Armed Intervention is not a strategy of peace — it is a use of force. Strategies of peace include arms control, economic sanctions, and personal diplomacy." },
+  { cat:"7. International Relations & Organizations", q:"International politics is the same thing as international relations:", opts:["True","False","They are completely unrelated","They are identical in all respects"], ans:1, exp:"International relations deal with all forms of interaction in the global system (economic, social, technology etc.) while international politics only deals with the political interaction. They are not the same, though they can be used interchangeably." },
+  { cat:"7. International Relations & Organizations", q:"Which of the following is not an actor in the international system?", opts:["Local government","State","Non-state organisations/individuals","International organisations"], ans:0, exp:"Local government is not an actor in the international system. The key actors are the State, non-state organisations/individuals, and international organisations." },
+  { cat:"7. International Relations & Organizations", q:"The organ of the UN primarily entrusted with maintenance of international peace and security is:", opts:["International Court of Justice","General Assembly","Secretariat","Security Council"], ans:3, exp:"The Security Council consists of 5 permanent members and its primary responsibility is to maintain world peace and security." },
+  { cat:"7. International Relations & Organizations", q:"A key feature of globalization is:", opts:["Armed conflicts among nations","Isolation of national economies","International migration and integration of economies on an unprecedented scale","The war in Iraq"], ans:2, exp:"Globalization is the process of worldwide integration of economies and societies, characterised by unprecedented levels of international trade, migration, and consumerism." },
+
+  // ══ TOPIC 8: ELECTORAL SYSTEM AND ELECTIONS ══════════════════
+  { cat:"8. Electoral System & Elections", q:"An electoral system is best defined as:", opts:["The process of counting votes","The set of rules that govern how votes are cast, counted, and translated into seats or offices","The body that manages elections","The campaigning process"], ans:1, exp:"An electoral system comprises the rules and procedures that determine how votes are cast, counted, and converted into political offices or representation." },
+  { cat:"8. Electoral System & Elections", q:"In which type of electoral system does a candidate win by simply getting more votes than any opponent, even without a majority?", opts:["Proportional Representation","Single Transferable Vote","First-Past-The-Post (Plurality)","Two-Round System"], ans:2, exp:"The First-Past-The-Post system (Plurality/Simple Majority) allows a candidate to win by obtaining more votes than any other candidate — not necessarily more than 50%." },
+  { cat:"8. Electoral System & Elections", q:"Proportional Representation (PR) is best described as a system where:", opts:["The candidate with the most votes wins all seats","Seats are allocated in proportion to the number of votes each party receives","Only two parties can contest elections","Winners are selected by the head of state"], ans:1, exp:"Under Proportional Representation, political parties gain seats in the legislature in direct proportion to the percentage of votes they receive — ensuring broader representation." },
+  { cat:"8. Electoral System & Elections", q:"INEC stands for:", opts:["Independent National Electoral Commission","International National Election Committee","Independent Neutral Electoral Council","Internal National Electoral Commission"], ans:0, exp:"INEC stands for the Independent National Electoral Commission — the body constitutionally mandated to conduct elections in Nigeria." },
+  { cat:"8. Electoral System & Elections", q:"A by-election in Nigeria is conducted when:", opts:["A general election fails","A legislative seat becomes vacant due to death, resignation, or disqualification of the elected member","The president calls a referendum","The Supreme Court orders a re-run of all elections"], ans:1, exp:"A by-election is conducted to fill a legislative seat that has become vacant between general elections, due to the death, resignation, removal, or disqualification of the sitting member." },
+  { cat:"8. Electoral System & Elections", q:"The secret ballot system in elections ensures:", opts:["Faster counting of votes","That voters cannot be identified or pressured based on how they voted","That only registered parties can contest","That results are declared immediately"], ans:1, exp:"The secret ballot protects voters from intimidation and coercion by ensuring that the content of each ballot is confidential and cannot be linked back to the voter." },
+  { cat:"8. Electoral System & Elections", q:"Electoral malpractice includes all of the following EXCEPT:", opts:["Ballot stuffing","Voter intimidation","Transparent collation of results","Buying of votes"], ans:2, exp:"Transparent collation of results is a hallmark of free and fair elections. Electoral malpractices include ballot stuffing, voter intimidation, vote buying, falsification of results, and underage voting." },
+  { cat:"8. Electoral System & Elections", q:"Universal adult suffrage means:", opts:["Only adults above 21 can vote","All adult citizens have the right to vote regardless of sex, race, or class","Only property-owning adults can vote","Only educated citizens can vote"], ans:1, exp:"Universal adult suffrage grants all adult citizens — regardless of sex, race, religion, class, or education — the right to vote in elections." },
+  { cat:"8. Electoral System & Elections", q:"In Nigeria, the minimum voting age is:", opts:["16 years","18 years","21 years","25 years"], ans:1, exp:"In Nigeria, the minimum voting age is 18 years. Citizens must be at least 18 years old and registered with INEC to vote in elections." },
+  { cat:"8. Electoral System & Elections", q:"A primary election in Nigeria refers to:", opts:["The general election between candidates","The process by which a political party selects its candidates for general elections","An election conducted in primary schools","The first round of a two-round election"], ans:1, exp:"A primary election is an intra-party process by which registered members of a political party select candidates to represent the party in the general election." },
+  { cat:"8. Electoral System & Elections", q:"Which of the following best describes an electoral constituency?", opts:["A political party's campaign office","A defined geographic area that elects one or more representatives to a legislative body","The headquarters of INEC","A group of voters belonging to the same party"], ans:1, exp:"An electoral constituency (or district) is a geographically defined area whose registered voters elect a representative to a legislative or other representative body." },
+
+  // ══ TOPIC 9: CONFLICT THEORY AND CONFLICT RESOLUTION ══════════
+  { cat:"9. Conflict Theory & Resolution", q:"According to Nicholson (1992), conflict is:", opts:["A state of agreement between parties","The existing state of disagreement or hostility between two or more individuals or groups","A military operation","A legal dispute only"], ans:1, exp:"Nicholson (1992) defined conflict as the existing state of disagreement or hostility between two or more individuals or groups." },
+  { cat:"9. Conflict Theory & Resolution", q:"Hans Morgenthau's statement that 'even when there are no tools to fight, men will fight with their bare fists' suggests:", opts:["Conflict is entirely avoidable","Conflict is part of human nature and dates to time immemorial","Men are naturally peaceful","War is always justified"], ans:1, exp:"This statement by Hans Morgenthau supports the view that conflict is not a recent invention — it is part of human nature and dates back to time immemorial." },
+  { cat:"9. Conflict Theory & Resolution", q:"Intra-personal conflict is referred to as:", opts:["Conflict between nations","Conflict between ethnic groups","'Man against himself' — conflict within an individual","Conflict between political parties"], ans:2, exp:"Intra-Personal Conflict is referred to by psychologists as 'man against himself.' It is exhibited by a person within and against themselves — e.g. addiction struggles." },
+  { cat:"9. Conflict Theory & Resolution", q:"Inter-ethnic conflict in Nigeria includes:", opts:["Boko Haram insurgency only","Aguleri-Amuleri, Ife-Modakeke, Tiv-Jukun crises","Electoral fraud","Police brutality"], ans:1, exp:"Examples of inter-ethnic conflict in Nigeria include Aguleri and Amuleri crises, Ife and Modakeke crises, Tiv-Jukun crisis, Andoni-Ogoni crisis, Fulani-Biron crisis in Plateau State." },
+  { cat:"9. Conflict Theory & Resolution", q:"Which of the following is NOT a form of conflict?", opts:["Revolution","Insurgency","Negotiation","War"], ans:2, exp:"The five major forms of conflict are: Revolt or revolution, Insurgency, Mutiny, Protest, and War. Negotiation is a method of RESOLVING conflict, not a form of conflict." },
+  { cat:"9. Conflict Theory & Resolution", q:"The correct statement about conflict and war is:", opts:["All conflicts are war situations","All wars are conflict situations but not all conflicts are wars","War and conflict are the same","Conflict never leads to war"], ans:1, exp:"While all conflicts are not war situations, all wars ARE conflict situations. This is an important distinction." },
+  { cat:"9. Conflict Theory & Resolution", q:"St. Augustine wrote about the two natures of man as:", opts:["Rational and irrational","Good nature and evil nature","Social and anti-social","Political and apolitical"], ans:1, exp:"St. Augustine wrote about the two natures of man: Good Nature and Evil Nature, suggesting that man's inclination to conflict is innate." },
+  { cat:"9. Conflict Theory & Resolution", q:"Conflict resolution methods include all of the following EXCEPT:", opts:["Negotiation","Mediation","Arbitration","Insurgency"], ans:3, exp:"Negotiation, mediation, and arbitration are all methods of peaceful conflict resolution. Insurgency is a form of conflict, not a method of resolution." },
+  { cat:"9. Conflict Theory & Resolution", q:"Mediation as a conflict resolution method involves:", opts:["A court issuing a binding judgment","A neutral third party assisting disputants to reach a mutually acceptable agreement","One party surrendering to another","Military intervention"], ans:1, exp:"Mediation involves a neutral third party (the mediator) who facilitates dialogue between the conflicting parties to help them reach a voluntary, mutually acceptable settlement." },
+  { cat:"9. Conflict Theory & Resolution", q:"Arbitration differs from mediation in that:", opts:["Arbitration is informal while mediation is formal","An arbitrator renders a binding decision, while a mediator only facilitates discussion","Arbitration is cheaper than mediation","Mediation is faster than arbitration"], ans:1, exp:"In arbitration, a neutral third party (arbitrator) hears both sides and renders a binding decision. In mediation, the mediator only facilitates dialogue and the parties decide their own outcome." },
+  { cat:"9. Conflict Theory & Resolution", q:"Which type of conflict occurs between two or more countries?", opts:["Intra-personal","Intra-group","Inter-state","Intra-state"], ans:2, exp:"Inter-state conflict (also called international conflict) occurs between two or more sovereign nations — such as wars, border disputes, and diplomatic crises between states." },
+  { cat:"9. Conflict Theory & Resolution", q:"The theory that views conflict as a natural and inevitable feature of human social life is:", opts:["Consensus theory","Functionalist theory","Conflict theory","Systems theory"], ans:2, exp:"Conflict theory, associated with thinkers like Marx, views social conflict as a natural, inevitable, and even necessary feature of society — arising from competition over scarce resources and power." },
+
+  // ══ TOPIC 10: POLITICAL CULTURE AND SOCIALIZATION ══════════════
+  { cat:"10. Political Culture & Socialization", q:"According to Hague and Harrop (1982), political culture refers to:", opts:["People's electoral behaviour","People's orientation to politics","Government institutions","Constitutional norms"], ans:1, exp:"Hague and Harrop defined political culture as people's orientation to politics." },
+  { cat:"10. Political Culture & Socialization", q:"Almond and Verba identified how many types of political culture?", opts:["Two","Four","Three","Five"], ans:2, exp:"Almond and Verba (1963) distinguished THREE types: parochial, subject, and participant political culture." },
+  { cat:"10. Political Culture & Socialization", q:"In which type of political culture do individuals NOT expect anything from political leaders?", opts:["Participant","Subject","Parochial","Mixed"], ans:2, exp:"In parochial political culture, individuals do not expect anything from political leaders and do not see themselves as participants in the political system." },
+  { cat:"10. Political Culture & Socialization", q:"The combination of all three types of political culture is called:", opts:["Mixed culture","Civic culture","Democratic culture","National culture"], ans:1, exp:"The combination of all three types of political culture (parochial, subject, participant) is what is called CIVIC CULTURE." },
+  { cat:"10. Political Culture & Socialization", q:"Political socialisation is best described as:", opts:["The formation of a new government","The acquisition of political attitudes and behavioural patterns","The process of writing a constitution","Voting in elections"], ans:1, exp:"Political socialisation is the acquisition of political attitudes and behavioural patterns of members of a political system." },
+  { cat:"10. Political Culture & Socialization", q:"According to David Easton, political orientation is directed towards:", opts:["Family, Peers, and School","Community, Regime, and Government","Economy, Culture, and Society","Legislature, Executive, and Judiciary"], ans:1, exp:"According to David Easton, political orientation is directed towards (i) community, (ii) regime, and (iii) government." },
+  { cat:"10. Political Culture & Socialization", q:"Which of the following is the FIRST agency of political socialisation?", opts:["School","Peer Group","Family","Mass Media"], ans:2, exp:"The Family (father, mother, children, nuclear or extended) is the first and primary agency of political socialisation." },
+  { cat:"10. Political Culture & Socialization", q:"Political parties as agencies of socialisation are considered:", opts:["Completely neutral","Biased because of their motive to win elections","The most reliable source","Less important than peer groups"], ans:1, exp:"Political parties are considered biased agencies because when they give orientation it is always in favour of what helps them win elections." },
+  { cat:"10. Political Culture & Socialization", q:"Political socialisation is described as a LIFELONG process because:", opts:["People change their political views daily","It begins in childhood and continues throughout a person's life across all stages","The government controls it permanently","It only ends at death"], ans:1, exp:"Political socialisation is a lifelong process that begins early in childhood and continues across all stages of a person's life — childhood, adolescence, adulthood, and old age." },
+  { cat:"10. Political Culture & Socialization", q:"Mass media as an agency of political socialisation includes:", opts:["Family and relatives","Print, electronic, and social media","Religious institutions only","Political parties only"], ans:1, exp:"Mass media includes print or electronic media and social media as channels for transmitting political values." },
+  { cat:"10. Political Culture & Socialization", q:"In participant political culture, citizens are aware of:", opts:["Only the outputs (what they gain)","Only the inputs (what they give)","Both input and output","Neither input nor output"], ans:2, exp:"In participant political culture, citizens are aware of both the output and the input, and understand the roles they must play." },
+  { cat:"10. Political Culture & Socialization", q:"School curricula designed to promote patriotism and civic education are examples of:", opts:["Informal political socialisation","Formal or deliberate political socialisation","Anti-political education","Non-political activities"], ans:1, exp:"When schools deliberately design curricula to teach civic values, patriotism, and the responsibilities of citizenship, this constitutes formal or deliberate political socialisation." },
+  { cat:"10. Political Culture & Socialization", q:"Stable democracy is most likely where participant culture is balanced by:", opts:["Military rule","Survival of subject and parochial orientations","One-party dominance","Absolute sovereignty"], ans:1, exp:"Almond and Verba argue that stable democracy requires participant culture balanced by the survival of subject and parochial orientations." },
+  { cat:"10. Political Culture & Socialization", q:"In Nigeria, the NYSC can be seen as an agent of political socialisation because:", opts:["It replaces the role of the family","It exposes young people to different cultures and promotes national unity and civic values","It is a military organisation","It only trains people for public service"], ans:1, exp:"NYSC exposes young Nigerians to different parts of the country and instills values of national unity, patriotism, and civic responsibility — making it a formal agent of political socialisation." },
+  { cat:"10. Political Culture & Socialization", q:"The family's influence on political socialisation is considered particularly strong because:", opts:["Families are large and have many resources","Family beliefs are often permanently imprinted as they are the closest social unit","Families always agree with the government","Families have no political bias"], ans:1, exp:"Whatever the family tells us is often permanent because they are closest to us. The family transmits political beliefs and values from the earliest stage of life." },
+
+  // ══ TOPIC 11: SEPARATION OF POWERS AND CHECKS & BALANCES ══════
+  { cat:"11. Separation of Powers & Checks and Balance", q:"The separation of powers doctrine is most fully implemented in which system?", opts:["Parliamentary","Presidential","Confederal","Unitary"], ans:1, exp:"The presidential system most fully implements the separation of powers, with distinct and independent legislative, executive, and judicial branches." },
+  { cat:"11. Separation of Powers & Checks and Balance", q:"The concept of 'separation of powers' was most influentially advanced by:", opts:["John Locke","Montesquieu","Rousseau","Aristotle"], ans:1, exp:"The French philosopher Montesquieu, in his work 'The Spirit of the Laws' (1748), most influentially developed the doctrine of the separation of powers into three branches of government." },
+  { cat:"11. Separation of Powers & Checks and Balance", q:"Checks and balances in government refers to:", opts:["Financial auditing of government accounts","The system where each branch of government has the ability to limit the powers of the others","The rule of law principle","The constitution's bill of rights"], ans:1, exp:"Checks and balances is the constitutional system where each branch of government (legislative, executive, judicial) has powers to monitor and limit the actions of the other branches, preventing any one branch from becoming too powerful." },
+  { cat:"11. Separation of Powers & Checks and Balance", q:"In parliamentary government, a minister can be compelled to resign through:", opts:["Presidential veto","Vote of No Confidence","Judicial review","Referendum"], ans:1, exp:"In parliamentary government, ministers can be compelled to resign by Vote of No Confidence, unlike the presidential system which uses impeachment." },
+  { cat:"11. Separation of Powers & Checks and Balance", q:"The purpose of the Committee Stage in the law-making process is:", opts:["Final approval by the president","Detailed, clause-by-clause examination of the bill","Public referendum on the bill","First introduction of the bill"], ans:1, exp:"During the Committee Stage, a specialised committee examines the bill in detail, clause by clause, and may propose amendments." },
+  { cat:"11. Separation of Powers & Checks and Balance", q:"Which of the following is an example of a check exercised by the legislature over the executive?", opts:["Judicial review of laws","The power to impeach the president","The president's veto of legislation","The Supreme Court striking down a law"], ans:1, exp:"The power of the legislature to impeach the president is a classic mechanism of checks and balances — it allows the legislative branch to hold the executive accountable." },
+  { cat:"11. Separation of Powers & Checks and Balance", q:"Which of the following is an example of a check exercised by the executive over the legislature?", opts:["Judicial review","Impeachment","Presidential veto of a bill","Declaring a law unconstitutional"], ans:2, exp:"The presidential veto allows the executive to reject legislation passed by the legislature — a key check by the executive over the legislative branch." },
+  { cat:"11. Separation of Powers & Checks and Balance", q:"The doctrine of separation of powers aims primarily to:", opts:["Create three separate governments","Prevent tyranny by distributing government power among different organs","Ensure military control of government","Make government more efficient"], ans:1, exp:"The primary aim of the doctrine of separation of powers is to prevent tyranny and protect liberty by distributing governmental power among separate and independent branches." },
+  { cat:"11. Separation of Powers & Checks and Balance", q:"Judicial review is a key mechanism of checks and balances because:", opts:["It allows courts to make laws","It enables the judiciary to declare acts of the other branches unconstitutional","It gives courts the power to remove the president","It allows judges to veto legislation before it is passed"], ans:1, exp:"Through judicial review, courts can check the other branches by declaring their actions unconstitutional — ensuring no branch exceeds its constitutionally defined limits." },
+  { cat:"11. Separation of Powers & Checks and Balance", q:"In Nigeria's presidential system, who has the power to confirm presidential nominees to high office?", opts:["The Supreme Court","The Senate","The House of Representatives","The State Governors"], ans:1, exp:"Under Nigeria's 1999 constitution, the Senate has the power to confirm or reject presidential nominees to key positions such as ministers, ambassadors, and INEC commissioners — a legislative check on the executive." },
+  { cat:"11. Separation of Powers & Checks and Balance", q:"The principle of checks and balances was designed to ensure:", opts:["That one branch dominates the others","That no single branch of government becomes too powerful","That the military remains in control","That the judiciary makes all laws"], ans:1, exp:"The principle of checks and balances is specifically designed to ensure that no single branch of government can become all-powerful — each branch has mechanisms to limit and oversee the others." },
+
+  // ══ TOPIC 12: PARTY SYSTEM, POLITICAL PARTIES AND PRESSURE GROUPS
+  { cat:"12. Party System, Parties & Pressure Groups", q:"A political party is defined by Giovanni Sartori as:", opts:["Any group that influences government policy","Any political group that presents at elections and is capable of placing candidates for public office","A group that boycotts elections","An organisation that advises the president"], ans:1, exp:"Giovanni Sartori defined a political party as any political group that presents itself at elections and is capable of placing, through elections, candidates for public office." },
+  { cat:"12. Party System, Parties & Pressure Groups", q:"A one-party system is characterised by:", opts:["Multiple parties competing for power","Only one legal party; all others are banned or suppressed","Two dominant parties alternating in power","A coalition of many parties"], ans:1, exp:"In a one-party system, only one political party is legally permitted to exist and govern. All other parties are either banned or suppressed." },
+  { cat:"12. Party System, Parties & Pressure Groups", q:"The two-party system is most associated with which countries?", opts:["Nigeria and Ghana","United States and Great Britain","France and Germany","Russia and China"], ans:1, exp:"The two-party system is most closely associated with the United States (Democrats and Republicans) and Great Britain (Conservatives and Labour)." },
+  { cat:"12. Party System, Parties & Pressure Groups", q:"'Carpet-crossing' in Nigerian politics refers to:", opts:["Grassroots party mobilisation","Members defecting from their party to join another","Electoral fraud","Military interference in politics"], ans:1, exp:"Carpet-crossing refers to the practice of elected politicians defecting from the party that sponsored them to another party, undermining party discipline and loyalty." },
+  { cat:"12. Party System, Parties & Pressure Groups", q:"A merit of a multi-party system is:", opts:["Government is always stable","It provides voters with a wider range of choices","It always produces a decisive majority","It eliminates political conflict"], ans:1, exp:"A major merit of a multi-party system is that it provides voters with a wider range of political choices, encouraging broader political participation and representation." },
+  { cat:"12. Party System, Parties & Pressure Groups", q:"A pressure group is defined as a group that:", opts:["Contests elections to win power","Seeks to influence government policy without directly seeking to govern","Makes laws on behalf of citizens","Provides public services"], ans:1, exp:"A pressure group seeks to influence government policy in its favour without directly seeking to govern. This distinguishes it from a political party." },
+  { cat:"12. Party System, Parties & Pressure Groups", q:"Which of the following is an example of an ASSOCIATIONAL pressure group in Nigeria?", opts:["The Yoruba ethnic group","The Nigerian Bar Association (NBA)","The Nigerian Army","A traditional ruler's council"], ans:1, exp:"The Nigerian Bar Association (NBA) is an example of an associational pressure group — a formally organised body representing the interests of legal practitioners." },
+  { cat:"12. Party System, Parties & Pressure Groups", q:"Anomic pressure groups are characterised by:", opts:["Formal organisation and lobbying","Sudden, spontaneous, and often violent outbursts of grievance","Long-term policy advocacy","Institutional links to government"], ans:1, exp:"Anomic pressure groups emerge spontaneously and may use violent or disruptive methods — like riots and mass protests — to express grievances rather than organised lobbying." },
+  { cat:"12. Party System, Parties & Pressure Groups", q:"A key difference between a pressure group and a political party is:", opts:["Pressure groups are illegal","Pressure groups seek to influence policy without seeking to win government power","Pressure groups have more members","Political parties do not represent interests"], ans:1, exp:"The fundamental distinction is that political parties seek to WIN power and govern, while pressure groups only seek to INFLUENCE those in power without themselves seeking to govern." },
+  { cat:"12. Party System, Parties & Pressure Groups", q:"Interest aggregation as a function of political parties means:", opts:["Parties investigate corruption","Parties combine diverse interests into a coherent political programme","Parties conduct elections","Parties appoint judges"], ans:1, exp:"Interest aggregation is the process by which political parties combine or aggregate the diverse and often conflicting interests of different groups in society into a coherent policy programme." },
+  { cat:"12. Party System, Parties & Pressure Groups", q:"'God-fatherism' in Nigerian politics refers to:", opts:["Religious influence in politics","The practice where powerful patrons impose candidates and control elected officials","International interference","Judicial activism"], ans:1, exp:"God-fatherism refers to the phenomenon where powerful political patrons (god-fathers) impose candidates on parties and later control and exploit those elected officials once in power." },
+  { cat:"12. Party System, Parties & Pressure Groups", q:"In a two-party system, the party NOT in government is called:", opts:["The rebel party","The loyal opposition","The minority faction","The shadow government"], ans:1, exp:"In a two-party system, the party not in power forms the 'loyal opposition' — it accepts the legitimate authority of the government while formally opposing its policies." },
+  { cat:"12. Party System, Parties & Pressure Groups", q:"The Nigerian Labour Congress (NLC) and the Trade Union Congress (TUC) are examples of:", opts:["Political parties","Communal pressure groups","Associational pressure groups","Anomic groups"], ans:2, exp:"The NLC and TUC are formally organised associational pressure groups that represent the interests of Nigerian workers." },
+  { cat:"12. Party System, Parties & Pressure Groups", q:"A criticism of the one-party system is:", opts:["It is too expensive to run","It suppresses political opposition and can lead to authoritarian rule","It creates too much political instability","It gives too much power to voters"], ans:1, exp:"One-party systems tend to suppress opposition, limit political freedoms, and concentrate power in a single party's hands, which can lead to authoritarianism and abuse of power." },
+  { cat:"12. Party System, Parties & Pressure Groups", q:"Political recruitment as a function of political parties means:", opts:["Hiring civil servants","Identifying, training, and fielding candidates for political office","Drafting soldiers for the military","Appointing judges"], ans:1, exp:"Political parties perform a recruitment function by identifying potential leaders, training them, and fielding them as candidates for election to public office." },
+
+  // ══ TOPIC 13: PUBLIC ADMINISTRATION AND LOCAL GOVERNMENT ═══════
+  { cat:"13. Public Administration & Local Government", q:"Another name for red-tapism is:", opts:["Democracy","Autocracy","Oligarchy","Bureaucracy"], ans:3, exp:"Bureaucracy is also called red-tapism because it involves abiding by the rules and order of an organisation. It causes delays in decision-making and is mostly common in government-owned enterprises." },
+  { cat:"13. Public Administration & Local Government", q:"Public administration involves the activities of officials in:", opts:["Politics","Religious groups","Army","Government Offices"], ans:3, exp:"Public administration is the implementation of government policy and also an academic discipline. It relates to those who work in government organisations." },
+  { cat:"13. Public Administration & Local Government", q:"The letter 'S' in POSDCORB stands for:", opts:["Stand by","Staffes","Soldier","Staffing"], ans:3, exp:"POSDCORB stands for Planning, Organizing, Directing, Staffing, Co-ordination, Reporting, Budget. This acronym was found in the work of Luther Gulick." },
+  { cat:"13. Public Administration & Local Government", q:"POSDCORB was popularised by:", opts:["Luther Gulick","Ladipo Adamolekun","Olusegun Obasanjo","Bola Tinubu"], ans:0, exp:"POSDCORB (Planning, Organizing, Directing, Staffing, Co-ordination, Reporting, Budget) was found in the work of Luther Gulick." },
+  { cat:"13. Public Administration & Local Government", q:"The action part of government is:", opts:["Organization","Parliament","Political party","Civil service"], ans:3, exp:"The civil service is the action part of government because it implements government policies and programmes." },
+  { cat:"13. Public Administration & Local Government", q:"The bureaucratic head of a government ministry in Nigeria is:", opts:["Permanent official","Permanent representative","Director-General","Permanent Secretary"], ans:3, exp:"The administrative head (bureaucratic head) of a ministry is the permanent secretary, who is also the chief accounting officer of the ministry." },
+  { cat:"13. Public Administration & Local Government", q:"The political head of a government ministry in Nigeria is:", opts:["Head of State","Secretary to government","Political adviser","Minister"], ans:3, exp:"Every ministry is headed politically by ministers at the federal level and commissioners at the state level." },
+  { cat:"13. Public Administration & Local Government", q:"Political neutrality of civil servants implies they are:", opts:["Not allowed to vote","Have permanent tenure","Not allowed to engage in partisan politics","Graduate mobilisers"], ans:2, exp:"By neutrality, it means that the civil servant is not allowed to engage in politics or be a member of any political party." },
+  { cat:"13. Public Administration & Local Government", q:"The Nigerian civil service is mostly faced by the problem of:", opts:["Corruption","Red-tapism","Conditions of service","Inadequate farming"], ans:0, exp:"The major problem facing the Nigerian civil service is corruption, which makes civil servants less efficient and effective." },
+  { cat:"13. Public Administration & Local Government", q:"Local government is primarily characterised by:", opts:["Having the power to conduct foreign relations","Being the tier of government closest to the grassroots and people","Controlling the national budget","Making laws for the entire country"], ans:1, exp:"Local government is the third tier of government that is closest to the grassroots — it delivers services directly to local communities and ensures citizen participation at the community level." },
+  { cat:"13. Public Administration & Local Government", q:"Which of the following is NOT a function of government?", opts:["Building of infrastructure","Provision of education","Provision of food for all","Defence of territory from external attacks"], ans:2, exp:"Provision of food for all is not a direct function of government. The government can subsidise food, but it is not required to provide food for all citizens." },
+  { cat:"13. Public Administration & Local Government", q:"Civil servants ensure the:", opts:["Formulation of public policies","Implementation of public policies","Delay in government activities","Rigging of elections"], ans:1, exp:"The civil service is the agency of government through which laws, policy and programs are implemented. It executes, not formulates, public policies." },
+  { cat:"13. Public Administration & Local Government", q:"Administration is a co-operative effort because it:", opts:["Involves an important individual","Is led by a competent person","Is the most important organ of the state","Involves more than one person"], ans:3, exp:"Administration is a co-operative effort because it involves more than one person working towards a common goal." },
+  { cat:"13. Public Administration & Local Government", q:"In Nigeria, local government councils are funded primarily through:", opts:["Their own internally generated revenue alone","Statutory allocations from the Federation Account and internally generated revenue","International aid only","State government grants only"], ans:1, exp:"Local government councils in Nigeria are funded through the Federation Account Allocation (from both federal and state) and their own internally generated revenue such as rates, fees, and levies." },
+  { cat:"13. Public Administration & Local Government", q:"The Ombudsman (Public Complaints Commission in Nigeria) is associated with which branch of government?", opts:["Executive","Legislature","Judiciary","Military"], ans:0, exp:"The Ombudsman (or Public Complaints Commission in Nigeria) is typically an executive-linked institution that investigates citizens' complaints against public administration." },
+
+  // ══ TOPIC 14: POLITICAL BELIEF AND IDEOLOGY ═══════════════════
+  { cat:"14. Political Belief & Ideology", q:"Political ideology is best described as:", opts:["A court ruling on political matters","A more-or-less coherent system of political thinking that guides a group","The rules of a political party","A government policy document"], ans:1, exp:"Ideology is a more-or-less coherent system of political thinking. The most elaborate ideologies contain a vision of justice, identify adversaries, and plan for an ideal society." },
+  { cat:"14. Political Belief & Ideology", q:"Which of the following is listed as a MAJOR ideology?", opts:["Feminism","Libertarianism","Marxism","Anarchism"], ans:2, exp:"Major ideologies include Liberalism, Conservatism, Capitalism, Marxism, and Socialism. Feminism, Libertarianism, and Anarchism are listed as 'minor ideologies.'" },
+  { cat:"14. Political Belief & Ideology", q:"Marxism is associated with:", opts:["Free market capitalism","Economic Exploitation and Economic Determinism","Liberal democracy","Religious fundamentalism"], ans:1, exp:"Marxism is characterised by Economic Exploitation and Economic Determinism as its core concepts, arguing that economic forces determine the structure of society." },
+  { cat:"14. Political Belief & Ideology", q:"Liberalism as an ideology is primarily associated with:", opts:["State control of the economy","Individual freedoms, limited government, and free markets","Class struggle and the abolition of private property","Military rule and authoritarianism"], ans:1, exp:"Liberalism champions individual freedoms, civil liberties, limited government, the rule of law, and free market economics. It is one of the most dominant ideologies in Western political thought." },
+  { cat:"14. Political Belief & Ideology", q:"Socialism as an ideology advocates for:", opts:["Absolute individual property rights","Collective or state ownership of the means of production and more equal distribution of wealth","Total absence of government","Racial hierarchy"], ans:1, exp:"Socialism advocates for collective or state ownership and management of the means of production, aiming for a more equitable distribution of wealth and reduced economic inequality." },
+  { cat:"14. Political Belief & Ideology", q:"Fascism as an ideology is characterised by:", opts:["Liberal democracy and individual rights","Authoritarian nationalism, totalitarian control, and suppression of opposition","Free market economics","Class struggle and proletarian revolution"], ans:1, exp:"Fascism is characterised by authoritarian nationalism, totalitarian state control, the suppression of political opposition, and often the glorification of a single leader or race." },
+  { cat:"14. Political Belief & Ideology", q:"The concept of 'class struggle' is central to which ideology?", opts:["Liberalism","Conservatism","Marxism","Libertarianism"], ans:2, exp:"Class struggle — the conflict between the bourgeoisie (capitalist class) and the proletariat (working class) — is the central analytical concept in Marxist ideology." },
+  { cat:"14. Political Belief & Ideology", q:"Conservatism as a political ideology generally emphasises:", opts:["Radical social change","Preservation of traditional institutions, values, and order","Abolition of private property","Complete state control of the economy"], ans:1, exp:"Conservatism emphasises the preservation of established traditions, institutions, and social order — it favours gradual change over radical reform and values continuity and stability." },
+  { cat:"14. Political Belief & Ideology", q:"Capitalism as an economic ideology is primarily based on:", opts:["State ownership of all means of production","Private ownership of the means of production and free market principles","Equal distribution of wealth by the government","Collective decision-making in production"], ans:1, exp:"Capitalism is characterised by private ownership of property and the means of production, free market competition, and profit motive — with minimal government intervention in the economy." },
+  { cat:"14. Political Belief & Ideology", q:"Aristotle's classification identifies which as the perverted form of rule by the many?", opts:["Aristocracy","Tyranny","Oligarchy","Democracy"], ans:3, exp:"Aristotle classified Democracy as the perverted form of rule by the many (the pure form being Polity/Republic). In his view, democracy meant rule by the poor in their own interest rather than the common good." },
+  { cat:"14. Political Belief & Ideology", q:"According to Aristotle, the BEST form of government with rule by a few is:", opts:["Monarchy","Oligarchy","Aristocracy","Polity"], ans:2, exp:"Aristotle's classification: Rule by a few — ARISTOCRACY (normal/pure) and OLIGARCHY (perverted). He considered aristocracy the best form of rule by the few." },
+  { cat:"14. Political Belief & Ideology", q:"In Aristotle's classification, TYRANNY is the perverted form of:", opts:["Aristocracy","Democracy","Monarchy","Polity"], ans:2, exp:"Aristotle's classification: Rule by one — MONARCHY (normal) and TYRANNY (perverted). Tyranny is the corruption of monarchy, where the ruler governs for personal benefit rather than the common good." },
+  { cat:"14. Political Belief & Ideology", q:"Which ideology supports the idea that the state should wither away and be replaced by a classless, stateless society?", opts:["Liberalism","Fascism","Marxism-Communism","Conservatism"], ans:2, exp:"Marxist-Communist theory holds that the state is an instrument of class domination, and that after the proletarian revolution, the state will eventually 'wither away,' resulting in a classless, stateless, communist society." },
+  { cat:"14. Political Belief & Ideology", q:"A theocratic ideology is one in which:", opts:["Power is shared equally among all citizens","Government is based on religious principles and divine authority","The military controls the government","Economic forces determine political structure"], ans:1, exp:"Theocracy is a system of government in which a deity or religious authority is recognised as the supreme power, and government is based on divine law or run by religious leaders — as seen in the Hausa-Fulani pre-colonial system." },
+
+];
+
+// ─────────────────────────────────────────────────────────────
+//  STATE
+// ─────────────────────────────────────────────────────────────
+const CIRCUMFERENCE = 2 * Math.PI * 25.5;
+const state = {
+  selectedCats: [],
+  questions: [],
+  current: 0,
+  score: 0,
+  timedOut: 0,
+  answered: [],
+  startTime: null,
+  totalSeconds: 30,
+  secondsLeft: 30,
+  useCountdown: true,
+  countdownTimer: null,
+  elapsedInterval: null,
+};
+
+// ─────────────────────────────────────────────────────────────
+//  INIT
+// ─────────────────────────────────────────────────────────────
+function init() {
+  const cats = [...new Set(BANK.map(q => q.cat))];
+  const grid = document.getElementById('category-grid');
+  cats.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'cat-chip';
+    btn.textContent = cat;
+    btn.dataset.cat = cat;
+    btn.onclick = () => toggleCat(cat, btn);
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('timer-range').addEventListener('input', e => updateTimerLabel(e.target.value));
+  document.getElementById('ring-fill').style.strokeDasharray = CIRCUMFERENCE;
+}
+
+function updateTimerLabel(val) {
+  document.getElementById('timer-label').textContent = val + 's';
+}
+
+function toggleCat(cat, el) {
+  if (state.selectedCats.includes(cat)) {
+    state.selectedCats = state.selectedCats.filter(c => c !== cat);
+    el.classList.remove('selected');
+  } else {
+    state.selectedCats.push(cat);
+    el.classList.add('selected');
+  }
+  updateSelCount();
+}
+
+function selectAll() {
+  const cats = [...new Set(BANK.map(q => q.cat))];
+  state.selectedCats = [...cats];
+  document.querySelectorAll('.cat-chip').forEach(b => b.classList.add('selected'));
+  updateSelCount();
+}
+
+function selectNone() {
+  state.selectedCats = [];
+  document.querySelectorAll('.cat-chip').forEach(b => b.classList.remove('selected'));
+  updateSelCount();
+}
+
+function updateSelCount() {
+  const count = BANK.filter(q => state.selectedCats.includes(q.cat)).length;
+  document.getElementById('sel-count').textContent =
+    `${state.selectedCats.length} topic${state.selectedCats.length !== 1 ? 's' : ''} selected • ${count} questions available`;
+  document.getElementById('start-btn').disabled = state.selectedCats.length === 0;
+}
+
+// ─────────────────────────────────────────────────────────────
+//  START QUIZ
+// ─────────────────────────────────────────────────────────────
+function startQuiz() {
+  const numSetting = document.getElementById('q-count').value;
+  state.totalSeconds = parseInt(document.getElementById('timer-range').value);
+  state.useCountdown = document.getElementById('timer-toggle').checked;
+
+  let pool = BANK.filter(q => state.selectedCats.includes(q.cat));
+
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+
+  const limit = numSetting === 'all' ? pool.length : parseInt(numSetting);
+  state.questions = pool.slice(0, Math.min(limit, pool.length));
+  state.current = 0;
+  state.score = 0;
+  state.timedOut = 0;
+  state.answered = [];
+  state.startTime = Date.now();
+
+  document.getElementById('countdown-wrap').style.display = state.useCountdown ? 'flex' : 'none';
+  document.getElementById('elapsed-only').style.display  = state.useCountdown ? 'none' : 'block';
+
+  clearInterval(state.elapsedInterval);
+  state.elapsedInterval = setInterval(updateElapsed, 1000);
+
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+function updateElapsed() {
+  const elapsed = Math.floor((Date.now() - state.startTime) / 1000);
+  const m = String(Math.floor(elapsed / 60)).padStart(2, '0');
+  const s = String(elapsed % 60).padStart(2, '0');
+  const txt = `${m}:${s}`;
+  document.getElementById('elapsed-display').textContent = txt;
+  const eo = document.getElementById('elapsed-only-text');
+  if (eo) eo.textContent = '⏱ ' + txt;
+}
+
+// ─────────────────────────────────────────────────────────────
+//  COUNTDOWN
+// ─────────────────────────────────────────────────────────────
+function startCountdown() {
+  clearInterval(state.countdownTimer);
+  if (!state.useCountdown) return;
+
+  state.secondsLeft = state.totalSeconds;
+  updateRing(state.secondsLeft);
+
+  state.countdownTimer = setInterval(() => {
+    state.secondsLeft--;
+    updateRing(state.secondsLeft);
+    if (state.secondsLeft <= 0) {
+      clearInterval(state.countdownTimer);
+      onTimeOut();
+    }
+  }, 1000);
+}
+
+function updateRing(sec) {
+  const fill  = document.getElementById('ring-fill');
+  const numEl = document.getElementById('countdown-num');
+  const pct   = sec / state.totalSeconds;
+  const offset = CIRCUMFERENCE * (1 - pct);
+  fill.style.strokeDashoffset = offset;
+  const warn = sec <= Math.max(5, Math.floor(state.totalSeconds * 0.2));
+  fill.className  = 'ring-fill' + (warn ? ' warning' : '');
+  numEl.className = 'countdown-num' + (warn ? ' warning' : '');
+  numEl.textContent = Math.max(sec, 0);
+}
+
+function onTimeOut() {
+  const q = state.questions[state.current];
+  state.answered.push({ q: q.q, opts: q.opts, ans: q.ans, chosen: -1, correct: false, timedOut: true, exp: q.exp });
+  state.timedOut++;
+  const items = document.querySelectorAll('.option-item');
+  items.forEach(item => item.classList.add('disabled'));
+  items[q.ans].classList.add('correct');
+  document.getElementById('timeup-overlay').style.display = 'flex';
+}
+
+function forceNext() {
+  document.getElementById('timeup-overlay').style.display = 'none';
+  nextQuestion();
+}
+
+// ─────────────────────────────────────────────────────────────
+//  RENDER QUESTION
+// ─────────────────────────────────────────────────────────────
+function renderQuestion() {
+  const q     = state.questions[state.current];
+  const total = state.questions.length;
+  const pct   = (state.current / total) * 100;
+
+  document.getElementById('q-counter').textContent     = `${state.current + 1} / ${total}`;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('live-score').textContent    = `Score: ${state.score}`;
+  document.getElementById('q-number-label').textContent = `Question ${state.current + 1} of ${total}`;
+  document.getElementById('question-text').textContent  = q.q;
+  document.getElementById('feedback-area').innerHTML   = '';
+  document.getElementById('next-btn').style.display    = 'none';
+
+  document.getElementById('category-badge-wrap').innerHTML =
+    `<div class="category-badge">${q.cat}</div>`;
+
+  const list   = document.getElementById('options-list');
+  const labels = ['A','B','C','D'];
+  list.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const li = document.createElement('li');
+    li.className = 'option-item';
+    li.innerHTML = `<span class="option-label">${labels[i]}</span><span class="option-text">${opt}</span>`;
+    li.onclick = () => selectAnswer(i, li);
+    list.appendChild(li);
+  });
+
+  startCountdown();
+}
+
+// ─────────────────────────────────────────────────────────────
+//  SELECT ANSWER
+// ─────────────────────────────────────────────────────────────
+function selectAnswer(idx, el) {
+  clearInterval(state.countdownTimer);
+  const q     = state.questions[state.current];
+  const items = document.querySelectorAll('.option-item');
+
+  items.forEach(item => { item.classList.add('disabled'); item.style.pointerEvents = 'none'; });
+
+  const isCorrect = idx === q.ans;
+  if (isCorrect) { el.classList.add('correct'); state.score++; }
+  else           { el.classList.add('wrong');   items[q.ans].classList.add('correct'); }
+
+  const fb = document.createElement('div');
+  fb.className = `feedback-box ${isCorrect ? 'correct-fb' : 'wrong-fb'}`;
+  fb.innerHTML = `<strong>${isCorrect ? '✓ Correct!' : '✗ Incorrect.'}</strong> ${q.exp}`;
+  document.getElementById('feedback-area').appendChild(fb);
+
+  state.answered.push({ q: q.q, opts: q.opts, ans: q.ans, chosen: idx, correct: isCorrect, timedOut: false, exp: q.exp });
+  document.getElementById('live-score').textContent = `Score: ${state.score}`;
+
+  const btn = document.getElementById('next-btn');
+  btn.style.display = 'inline-block';
+  btn.textContent   = state.current + 1 < state.questions.length ? 'Next Question →' : 'See Results →';
+}
+
+// ─────────────────────────────────────────────────────────────
+//  NEXT QUESTION
+// ─────────────────────────────────────────────────────────────
+function nextQuestion() {
+  state.current++;
+  if (state.current < state.questions.length) {
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
+//  RESULTS
+// ─────────────────────────────────────────────────────────────
+function showResults() {
+  clearInterval(state.elapsedInterval);
+  clearInterval(state.countdownTimer);
+
+  const total   = state.questions.length;
+  const correct = state.score;
+  const pct     = Math.round((correct / total) * 100);
+  const elapsed = Math.floor((Date.now() - state.startTime) / 1000);
+
+  let grade, message;
+  if      (pct >= 90) { grade = 'A+'; message = '🎉 Outstanding! You have mastered the POL 101 material.'; }
+  else if (pct >= 80) { grade = 'A';  message = '⭐ Excellent work! Strong command of Political Science.'; }
+  else if (pct >= 70) { grade = 'B';  message = '👍 Good job! A little more review will make you excellent.'; }
+  else if (pct >= 60) { grade = 'C';  message = '📚 Fair effort. Review the topics and try again.'; }
+  else if (pct >= 50) { grade = 'D';  message = '🔍 Needs improvement. Go through the lecture material again.'; }
+  else               { grade = 'F';  message = '📖 Keep studying! Revisit all sections of your POL 101 notes and retry.'; }
+
+  document.getElementById('results-grade').textContent    = grade;
+  document.getElementById('results-percent').textContent  = `${pct}% — ${correct} out of ${total}`;
+  document.getElementById('results-message').textContent  = message;
+  document.getElementById('res-correct').textContent      = correct;
+  document.getElementById('res-wrong').textContent        = total - correct - state.timedOut;
+  document.getElementById('res-timeout').textContent      = state.timedOut;
+  document.getElementById('res-total').textContent        = total;
+
+  const m = String(Math.floor(elapsed / 60)).padStart(2,'0');
+  const s = String(elapsed % 60).padStart(2,'0');
+  document.getElementById('res-time').textContent = `${m}:${s}`;
+
+  const list   = document.getElementById('review-list');
+  const labels = ['A','B','C','D'];
+  list.innerHTML = '';
+  state.answered.forEach((item, i) => {
+    const div = document.createElement('div');
+    let cls = item.timedOut ? 'review-timeout' : (item.correct ? 'review-correct' : 'review-wrong');
+    div.className = `review-item ${cls}`;
+
+    let ansHtml;
+    if (item.timedOut) {
+      ansHtml = `<span class="timeout-ans">⏰ Time's up — no answer selected.</span><br>
+                 <span class="correct-ans">✓ Correct: ${labels[item.ans]}. ${item.opts[item.ans]}</span>`;
+    } else if (item.correct) {
+      ansHtml = `<span class="correct-ans">✓ Your answer: ${labels[item.chosen]}. ${item.opts[item.chosen]}</span>`;
+    } else {
+      ansHtml = `<span class="wrong-ans">✗ Your answer: ${labels[item.chosen]}. ${item.opts[item.chosen]}</span><br>
+                 <span class="correct-ans">✓ Correct: ${labels[item.ans]}. ${item.opts[item.ans]}</span>`;
+    }
+
+    div.innerHTML = `
+      <div class="review-q">${i + 1}. ${item.q}</div>
+      <div class="review-answer">
+        ${ansHtml}
+        <br><em style="color:#7a7268;font-size:.82rem;">${item.exp}</em>
+      </div>`;
+    list.appendChild(div);
+  });
+
+  if (pct >= 70) launchConfetti();
+  showScreen('screen-results');
+}
+
+// ─────────────────────────────────────────────────────────────
+//  HELPERS
+// ─────────────────────────────────────────────────────────────
+function toggleReview(btn) {
+  const list    = document.getElementById('review-list');
+  const visible = list.style.display !== 'none';
+  list.style.display = visible ? 'none' : 'flex';
+  btn.textContent    = visible ? '📋 View Answer Review' : '📋 Hide Answer Review';
+}
+
+function launchConfetti() {
+  const cel    = document.getElementById('celebration');
+  cel.innerHTML = '';
+  const colors = ['#d4850a','#b84c20','#3d5a47','#f0a830','#0f0e0d'];
+  for (let i = 0; i < 70; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.left             = Math.random() * 100 + 'vw';
+    p.style.background       = colors[Math.floor(Math.random() * colors.length)];
+    p.style.borderRadius     = Math.random() > 0.5 ? '50%' : '2px';
+    p.style.width            = (6 + Math.random() * 8) + 'px';
+    p.style.height           = (6 + Math.random() * 8) + 'px';
+    p.style.animationDuration = (2 + Math.random() * 3) + 's';
+    p.style.animationDelay   = Math.random() * 2 + 's';
+    cel.appendChild(p);
+  }
+  setTimeout(() => cel.innerHTML = '', 7000);
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showWelcome() {
+  clearInterval(state.elapsedInterval);
+  clearInterval(state.countdownTimer);
+  showScreen('screen-welcome');
+}
+
+function restartQuiz() { startQuiz(); }
+
+// ─────────────────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>
